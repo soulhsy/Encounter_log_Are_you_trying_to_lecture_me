@@ -21,7 +21,7 @@ let finalResponseStartTime = null;
 // EPSON PRINTER
 // =================================
 
-const PRINTER_IP = "192.168.0.2";
+const PRINTER_IP = "192.168.0.10";
 
 // ePOS-Device 는 8008(http) / 8043(https) 만 받는다.
 // https 페이지(GitHub Pages 등)에서는 mixed content 차단 때문에 8043 을 써야 한다.
