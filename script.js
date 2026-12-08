@@ -1,5 +1,6 @@
 if ("scrollRestoration" in history) {
   history.scrollRestoration = "manual";
+}
 
 // =================================
 // 01. EXPERIMENT STATE
