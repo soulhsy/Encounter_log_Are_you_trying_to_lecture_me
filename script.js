@@ -1,3 +1,6 @@
+if ("scrollRestoration" in history) {
+  history.scrollRestoration = "manual";
+
 // =================================
 // 01. EXPERIMENT STATE
 // =================================
@@ -662,13 +665,23 @@ const result = {
   const logPanel = document.getElementById("log-panel");
   logPanel.innerHTML = "■ RECORDING ENDED<br>PRINTING...";
 
-  printJudgments(judgments, result, (success, code) => {
-    logPanel.innerHTML = success
-      ? "■ RECORDING ENDED<br>PRINTED"
-      : "■ RECORDING ENDED<br>PRINT FAILED : " + code;
-  });
+  // 판정문 영수증 출력
+  const logPanel = document.getElementById("log-panel");
+  logPanel.innerHTML = "■ RECORDING ENDED<br>PRINTING...";
 
-}
+  printJudgments(judgments, result, (success, code) => {
+    if (success) {
+      logPanel.innerHTML = "■ RECORDING ENDED<br>PRINTED<br>RESETTING...";
+    } else {
+      logPanel.innerHTML = "■ RECORDING ENDED<br>PRINT FAILED : " + code;
+    }
+
+    // 3초(3000ms) 후 맨 위로 이동하며 새로고침
+    setTimeout(() => {
+      window.scrollTo(0, 0);
+      window.location.reload();
+    }, 3000);
+  });
 
 
 // =================================
