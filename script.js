@@ -661,7 +661,7 @@ const result = {
   // 최종 로그 데이터 저장
   // exportLog(result);
 
-  // 판정문 영수증 출력
+// 판정문 영수증 출력
   const logPanel = document.getElementById("log-panel");
   logPanel.innerHTML = "■ RECORDING ENDED<br>PRINTING...";
 
