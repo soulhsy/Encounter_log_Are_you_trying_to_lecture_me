@@ -665,10 +665,6 @@ const result = {
   const logPanel = document.getElementById("log-panel");
   logPanel.innerHTML = "■ RECORDING ENDED<br>PRINTING...";
 
-  // 판정문 영수증 출력
-  const logPanel = document.getElementById("log-panel");
-  logPanel.innerHTML = "■ RECORDING ENDED<br>PRINTING...";
-
   printJudgments(judgments, result, (success, code) => {
     if (success) {
       logPanel.innerHTML = "■ RECORDING ENDED<br>PRINTED<br>RESETTING...";
@@ -682,6 +678,8 @@ const result = {
       window.location.reload();
     }, 3000);
   });
+
+}
 
 
 // =================================
